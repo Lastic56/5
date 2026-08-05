@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Social Responsibility — Simphiwe Mtetwa Popup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Figtree:wght@600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#04152f;
+    --navy2:#0a2446;
+    --navy3:#0f2f59;
+    --paper:#f5f1e8;
+    --paper-2:#fbf8f2;
+    --ink:#081a33;
+    --muted:#667080;
+    --line:rgba(8,26,51,.12);
+    --blue:#1e63e9;
+    --gold:#c4913b;
+    --lime:#b8ed28;
+    --clay:#a64b34;
+    --green:#355b45;
+    --plum:#312748;
+    --shadow:0 40px 120px rgba(0,0,0,.38);
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(30,99,233,.16), transparent 28%),
+      radial-gradient(circle at 92% 12%, rgba(184,237,40,.09), transparent 22%),
+      linear-gradient(135deg,#020b17 0%,#07172d 48%,#061223 100%);
+    color:#fff;
+    min-height:100vh;
+  }
+  button,input,select,textarea{font:inherit}
+  .underlay{
+    min-height:100vh;
+    padding:34px 5vw;
+    position:relative;
+    overflow:hidden;
+  }
+  .underlay::before{
+    content:"";
+    position:absolute;
+    inset:-10% -5% 0 -5%;
+    background:
+      linear-gradient(120deg, rgba(4,21,47,.92), rgba(4,21,47,.7)),
+      radial-gradient(circle at 80% 20%, rgba(30,99,233,.15), transparent 20%),
+      radial-gradient(circle at 16% 90%, rgba(184,237,40,.12), transparent 18%);
+    pointer-events:none;
+  }
+  .underlay-inner{position:relative;z-index:1;max-width:1400px;margin:0 auto}
+  .site-nav{display:flex;justify-content:space-between;align-items:center;gap:24px;opacity:.95}
+  .site-nav .links{display:flex;gap:28px;flex-wrap:wrap;color:rgba(255,255,255,.72);font-size:14px}
+  .site-nav .brand{font-weight:800;letter-spacing:.16em;font-size:13px;color:var(--lime);text-transform:uppercase}
+  .site-cta{padding:14px 22px;border-radius:999px;background:rgba(184,237,40,.9);color:#10223f;font-weight:800;border:none}
+  .underlay-copy{padding:15vh 0 8vh;max-width:980px}
+  .kicker{color:var(--lime);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+  .underlay h1{font:900 clamp(48px,7vw,104px)/.92 'Figtree',sans-serif;letter-spacing:-.06em;margin:16px 0 20px}
+  .underlay p{max-width:56ch;color:rgba(255,255,255,.76);font-size:18px;line-height:1.7}
+
+  .popup{
+    position:fixed;
+    inset:18px;
+    z-index:10;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:var(--radius);
+    overflow:auto;
+    box-shadow:var(--shadow);
+  }
+  .bar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:18px 26px;
+    background:rgba(245,241,232,.94);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar strong{font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+  .bar nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700}
+  .close-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(8,26,51,.16);background:#fff;font-size:28px;line-height:1;color:var(--ink);cursor:pointer}
+
+  .wrap{max-width:1460px;margin:0 auto;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  .hero{grid-column:1/-1;display:grid;grid-template-columns:1.08fr .92fr;min-height:430px;border-radius:24px;overflow:hidden;background:linear-gradient(140deg,var(--navy) 0%, #081e3d 55%, #0b2a53 100%);color:#fff}
+  .hero-copy{padding:clamp(34px,5vw,76px)}
+  .hero-copy small,.panel-label,.section-kicker{display:inline-block;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .hero-copy h2{font:900 clamp(42px,5vw,86px)/.9 'Figtree',sans-serif;letter-spacing:-.06em;margin:20px 0 16px;max-width:12ch}
+  .hero-copy p{max-width:58ch;color:rgba(255,255,255,.78);font-size:18px;line-height:1.7;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-actions button,.pill-link{
+    border:none;cursor:pointer;border-radius:999px;padding:14px 22px;font-weight:800;letter-spacing:.01em
+  }
+  .hero-actions .primary{background:#fff;color:var(--navy)}
+  .hero-actions .secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
+
+  .hero-media{position:relative;background:
+      radial-gradient(circle at 25% 25%, rgba(184,237,40,.12), transparent 22%),
+      radial-gradient(circle at 74% 30%, rgba(30,99,233,.18), transparent 24%),
+      linear-gradient(145deg,#081e3d,#0f2b52 62%,#081729);display:flex;align-items:stretch;justify-content:center;padding:26px}
+  .media-card{position:relative;flex:1;min-height:100%;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+  .media-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,21,47,.06), rgba(4,21,47,.54));pointer-events:none}
+  .media-text{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+  .media-text strong{display:block;font:800 14px/1 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .media-text h3{font:800 clamp(26px,3vw,40px)/1.02 'Figtree',sans-serif;letter-spacing:-.04em;margin:0 0 10px;max-width:12ch}
+  .media-text p{margin:0;color:rgba(255,255,255,.78);font-size:14px;line-height:1.6;max-width:34ch}
+  .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
+
+  .card,.action-panel,.leadership,.tab-form-wrap{border-radius:22px;overflow:hidden}
+  .card{background:#fff;border:1px solid var(--line);padding:28px}
+  .card h3{font:800 30px/1.02 'Figtree',sans-serif;margin:0 0 14px;letter-spacing:-.04em}
+  .card p{color:var(--muted);line-height:1.7;margin:0}
+  .quote{font:400 clamp(28px,3vw,50px)/1.08 'Fraunces',serif;color:var(--blue);margin:22px 0 26px;max-width:17ch}
+  .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+  .mini{padding:22px;border-radius:18px;background:linear-gradient(160deg,var(--navy),#0a2446);color:#fff;min-height:170px}
+  .mini b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  .mini h4{font:800 21px/1.05 'Figtree',sans-serif;letter-spacing:-.03em;margin:28px 0 10px}
+  .mini p{color:rgba(255,255,255,.68);font-size:14px;line-height:1.6}
+
+  .action-panel{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:30px;display:flex;flex-direction:column}
+  .action-panel h3{font:900 clamp(34px,4vw,58px)/.95 'Figtree',sans-serif;letter-spacing:-.06em;margin:16px 0}
+  .action-panel p{color:rgba(255,255,255,.7);line-height:1.7;margin:0}
+  .action-list{display:grid;gap:12px;margin:24px 0 10px}
+  .action-list button{display:flex;justify-content:space-between;gap:18px;text-align:left;padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;cursor:pointer}
+  .action-list button:hover{background:var(--lime);color:var(--ink)}
+  .action-list button span{display:block}
+  .action-list button b{font-size:17px}
+  .action-list button small{font-size:13px;line-height:1.5;color:inherit;opacity:.82}
+  .side-note{margin-top:auto;padding-top:18px;font-size:13px;color:rgba(255,255,255,.6)}
+
+  .leadership{grid-column:1/-1;display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border:1px solid var(--line)}
+  .leadership-visual{min-height:360px;position:relative;background:
+      radial-gradient(circle at 30% 30%, rgba(184,237,40,.14), transparent 24%),
+      radial-gradient(circle at 72% 24%, rgba(30,99,233,.16), transparent 26%),
+      linear-gradient(145deg,#081729,#0e284d 55%,#08152f 100%);padding:30px;display:flex;align-items:flex-end}
+  .leadership-visual::before{
+    content:"";position:absolute;inset:22px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  }
+  .leadership-visual .portrait{
+    position:relative;z-index:1;width:min(320px,100%);aspect-ratio:4/5;border-radius:22px;background:
+      linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)),
+      radial-gradient(circle at 50% 16%, rgba(255,255,255,.16), transparent 18%),
+      linear-gradient(180deg,#163761 0%,#102644 40%,#0a1830 100%);
+    border:1px solid rgba(255,255,255,.12);padding:22px;display:flex;align-items:flex-end
+  }
+  .portrait .portrait-copy{max-width:20ch}
+  .portrait .name{display:block;font:800 12px/1 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .portrait h4{font:800 28px/1.02 'Figtree',sans-serif;letter-spacing:-.04em;margin:0 0 8px;color:#fff}
+  .portrait p{margin:0;color:rgba(255,255,255,.72);font-size:14px;line-height:1.5}
+  .leadership-copy{padding:34px}
+  .leadership-copy h3{font:900 clamp(34px,4vw,60px)/.95 'Figtree',sans-serif;letter-spacing:-.06em;margin:12px 0 16px}
+  .leadership-copy p{color:var(--muted);line-height:1.7}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .stat{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+  .stat strong{display:block;font:800 36px/1 'Figtree',sans-serif;color:var(--navy);letter-spacing:-.04em}
+  .stat span{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.5}
+
+  .sheet{position:fixed;inset:0;z-index:40;background:rgba(1,10,20,.78);display:none;place-items:end center;padding:0}
+  .sheet.open{display:grid}
+  .sheet-card{width:min(1120px,100%);max-height:min(92vh,1100px);overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -20px 80px rgba(0,0,0,.35)}
+  .sheet-top{position:sticky;top:0;z-index:12;padding:18px 24px;background:rgba(245,241,232,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sheet-top .head{min-width:0}
+  #sheetTag{display:block;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+  #sheetTitle{font:800 clamp(28px,3.5vw,48px)/.98 'Figtree',sans-serif;letter-spacing:-.05em;margin:0;color:var(--ink)}
+  .sheet-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(8,26,51,.14);background:#fff;font-size:28px;cursor:pointer;color:var(--ink)}
+
+  .sheet-body{padding:28px 24px 36px;display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .sheet-side{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px}
+  .sheet-side h4{font:800 clamp(28px,3vw,46px)/.95 'Figtree',sans-serif;letter-spacing:-.05em;margin:0}
+  .sheet-side p{margin:0;color:rgba(255,255,255,.72);line-height:1.7}
+  .sheet-side .sheet-points{display:grid;gap:10px}
+  .sheet-side .sheet-points div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .sheet-side .sheet-points strong{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+  .sheet-side .sheet-points span{font-size:14px;color:rgba(255,255,255,.74);line-height:1.5}
+  .sheet-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .sheet-tabs button{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;cursor:pointer;text-align:left}
+  .sheet-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-form-wrap{background:#fff;border:1px solid var(--line);padding:24px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .panel-intro{font-size:15px;color:var(--muted);line-height:1.7;margin:0 0 22px}
+
+  fieldset{border:none;margin:0 0 34px;padding:0}
+  legend{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--plum);padding:0 0 6px;margin-bottom:18px;border-bottom:2px solid var(--gold);display:inline-block}
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .row > .field{flex:1 1 220px}
+  .field{margin-bottom:18px}
+  label{display:block;font-family:'Karla',sans-serif;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .req{color:var(--clay)}
+  input[type="text"],input[type="email"],input[type="tel"],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper-2);font-family:'Karla',sans-serif;font-size:15.5px;color:var(--ink);transition:border-color .15s ease, box-shadow .15s ease}
+  textarea{resize:vertical;min-height:130px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,145,59,.16)}
+  .field-note{font-size:13px;color:rgba(8,26,51,.58);margin-top:-8px;margin-bottom:18px}
+  .check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px}
+  .check-item{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--ink)}
+  .check-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--green)}
+  .urgency-scale{display:flex;gap:8px;flex-wrap:wrap}
+  .urgency-scale label{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper-2);cursor:pointer;font-weight:500}
+  .urgency-scale input{accent-color:var(--clay);margin:0}
+  .consent{background:rgba(53,91,69,.08);border-left:3px solid var(--green);padding:16px 18px;border-radius:10px;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink);margin-bottom:24px}
+  .consent input{margin-top:4px}
+  .form-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .submit{font-family:'Fraunces',serif;font-weight:600;font-size:18px;border:none;border-radius:12px;padding:15px 28px;background:var(--plum);color:var(--paper);cursor:pointer}
+  .submit:hover{background:var(--clay)}
+  .footer-note{margin-top:14px;font-size:13.5px;color:rgba(8,26,51,.58)}
+  .success{display:none;margin-top:22px;padding:18px 18px;border:1px solid rgba(53,91,69,.16);background:rgba(53,91,69,.08);border-radius:14px;color:var(--ink)}
+  .success.show{display:block}
+
+  @media (max-width: 1080px){
+    .wrap,.sheet-body{grid-template-columns:1fr}
+    .hero,.leadership{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media (max-width: 760px){
+    .popup{inset:0;border-radius:0}
+    .bar{padding:16px 18px;align-items:flex-start}
+    .bar nav{display:none}
+    .wrap{padding:16px}
+    .underlay{padding:22px 18px}
+    .site-nav .links{display:none}
+    .hero-copy h2{font-size:44px}
+    .sheet-card{max-height:100vh;border-radius:0}
+    .sheet-top,.sheet-body{padding-left:18px;padding-right:18px}
+    .sheet-tabs{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr}
+    .mini-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+  <section class="underlay" aria-hidden="true">
+    <div class="underlay-inner">
+      <div class="site-nav">
+        <div class="brand">Simphiwe Mtetwa</div>
+        <div class="links">
+          <span>Home</span>
+          <span>About</span>
+          <span>Programmes</span>
+          <span>Resources</span>
+          <span>Stories</span>
+        </div>
+        <button class="site-cta" type="button">Get involved</button>
+      </div>
+      <div class="underlay-copy">
+        <div class="kicker">Our Social Responsibility</div>
+        <h1>Leadership that listens.<br>Support that reaches people.</h1>
+        <p>This hero underlay represents the Simphiwe Mtetwa website behind the popup. The modal below is designed to sit directly over this section and invite visitors to share a story of need, offer support, or partner with the platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="popup" id="popup">
+    <header class="bar">
+      <div>
+        <strong>Simphiwe Mtetwa • Our Social Responsibility</strong>
+      </div>
+      <nav>
+        <span>Overview</span>
+        <span>Community stories</span>
+        <span>Support routes</span>
+        <span>Partnerships</span>
+      </nav>
+      <button class="close-btn" type="button" aria-label="Close popup" onclick="document.getElementById('popup').style.display='none'">×</button>
+    </header>
+
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <small>Share. Support. Respond.</small>
+          <h2>Tell us who needs care.</h2>
+          <p>This rebranded popup keeps the strong premium layout and interaction style, but focuses fully on the Simphiwe Mtetwa platform. Visitors can nominate someone in need, offer practical support, or begin a partnership conversation.</p>
+          <div class="hero-actions">
+            <button class="primary" type="button" data-open-sheet="story">Share a story</button>
+            <button class="secondary" type="button" data-open-sheet="support">Offer support</button>
+            <button class="secondary" type="button" data-open-sheet="partner">Partner with us</button>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="media-card">
+            <video controls preload="metadata" poster="" aria-label="Featured community highlights video">
+              <source src="assets/featured-video.mp4" type="video/mp4">
+            </video>
+            <div class="media-overlay"></div>
+            <div class="media-text">
+              <strong>Featured highlights</strong>
+              <h3>Community stories begin with listening.</h3>
+              <p>Use the existing highlight video for now as a placeholder media asset. It can be replaced later with final Our Social Responsibility visuals.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-kicker">Why this matters</div>
+        <h3>Care begins by seeing the person, not just the problem.</h3>
+        <p>People carry hardship quietly every day. This popup is built to help the platform collect meaningful information, connect with communities, and route real opportunities for support with dignity and structure.</p>
+        <div class="quote">“Every story shared here is a chance for someone to feel seen.”</div>
+        <div class="mini-grid">
+          <article class="mini">
+            <b>01 • Story intake</b>
+            <h4>Identify real need</h4>
+            <p>Capture detailed, location-based submissions so the team can review cases carefully before planning any visit or support.</p>
+          </article>
+          <article class="mini">
+            <b>02 • Practical action</b>
+            <h4>Make support easier</h4>
+            <p>Allow people to step forward with food, services, donations, transport, housing help, or emergency care support.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="action-panel">
+        <small>Take action</small>
+        <h3>Three clear ways to help people.</h3>
+        <p>The original feel stays premium and dynamic, but the content now serves one purpose: helping people through the Simphiwe Mtetwa platform.</p>
+        <div class="action-list">
+          <button type="button" data-open-sheet="story">
+            <span>
+              <b>Share a story of need</b>
+              <small>Tell us about a person or family that needs care, support, or intervention.</small>
+            </span>
+            <span>→</span>
+          </button>
+          <button type="button" data-open-sheet="support">
+            <span>
+              <b>Offer support</b>
+              <small>Step in with funding, goods, professional help, volunteer time, or direct assistance.</small>
+            </span>
+            <span>→</span>
+          </button>
+          <button type="button" data-open-sheet="partner">
+            <span>
+              <b>Partner with us</b>
+              <small>For organisations, sponsors, NGOs, churches, schools, and community structures.</small>
+            </span>
+            <span>→</span>
+          </button>
+        </div>
+        <div class="side-note">Built as a polished popup experience that fits the existing Simphiwe site, with current media kept temporarily and all form fields fully retained.</div>
+      </aside>
+
+      <section class="leadership">
+        <div class="leadership-visual">
+          <div class="portrait">
+            <div class="portrait-copy">
+              <span class="name">Platform leadership</span>
+              <h4>Simphiwe Mtetwa</h4>
+              <p>Positioned as the public-facing anchor of the initiative, with the page framed around dignity, care, and action.</p>
+            </div>
+          </div>
+        </div>
+        <div class="leadership-copy">
+          <div class="section-kicker">Structured response</div>
+          <h3>A clear route from story to action.</h3>
+          <p>This concept keeps the elegant modal style you liked, while making the forms the real centrepiece. The visitor first understands the purpose, then chooses one of three action routes. The same design language can later be expanded into the full <em>Our Social Responsibility</em> page.</p>
+          <p>For now, the content is fully branded under Simphiwe Mtetwa with no separate sub-brand takeover. Images and motion media can be swapped later without changing the structure.</p>
+          <div class="stat-grid">
+            <div class="stat"><strong>3</strong><span>Action routes inside one popup system</span></div>
+            <div class="stat"><strong>1</strong><span>Consistent premium look and feel</span></div>
+            <div class="stat"><strong>100%</strong><span>Focus on forms, stories and support capture</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="sheet" id="sheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <div class="head">
+          <span id="sheetTag">SHARE A STORY</span>
+          <h3 id="sheetTitle">Tell us who needs support</h3>
+        </div>
+        <button class="sheet-close" type="button" aria-label="Close form" onclick="closeSheet()">×</button>
+      </div>
+      <div class="sheet-body">
+        <aside class="sheet-side">
+          <span class="panel-label">Our Social Responsibility</span>
+          <h4 id="sideHeading">Help us find the people who need care most.</h4>
+          <p id="sideCopy">These forms help the team listen carefully, verify what has been shared, and respond in a way that protects dignity while building practical routes for support.</p>
+          <div class="sheet-points" id="sidePoints">
+            <div><strong>Reviewed carefully</strong><span>Every story or request is assessed by the team before action is planned.</span></div>
+            <div><strong>Built for real follow-up</strong><span>Clear contact and location fields make meaningful response easier.</span></div>
+            <div><strong>Designed for trust</strong><span>The tone stays warm, respectful, and professional throughout.</span></div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="sheet-tabs">
+            <button type="button" class="tab-btn active" data-tab="story">Share a story</button>
+            <button type="button" class="tab-btn" data-tab="support">Offer support</button>
+            <button type="button" class="tab-btn" data-tab="partner">Partner with us</button>
+          </div>
+
+          <div class="tab-form-wrap">
+            <div class="tab-panel active" id="panel-story">
+              <p class="panel-intro">Use this form to nominate someone in your community who is facing hardship and may need care, assistance, or a visit.</p>
+              <form id="storyForm">
+                <fieldset>
+                  <legend>About you</legend>
+                  <div class="row">
+                    <div class="field">
+                      <label>Your full name <span class="req">*</span></label>
+                      <input type="text" name="nominator_name" required>
+                    </div>
+                    <div class="field">
+                      <label>Your relationship to them</label>
+                      <input type="text" name="relationship" placeholder="e.g. neighbour, pastor, teacher">
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label>Phone number <span class="req">*</span></label>
+                      <input type="tel" name="nominator_phone" required>
+                    </div>
+                    <div class="field">
+                      <label>Email</label>
+                      <input type="email" name="nominator_email">
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Where to find them</legend>
+                  <div class="row">
+                    <div class="field">
+                      <label>Province <span class="req">*</span></label>
+                      <select name="province" required>
+                        <option value="">Select province</option>
+                        <option>Eastern Cape</option>
+                        <option>Free State</option>
+                        <option>Gauteng</option>
+                        <option>KwaZulu-Natal</option>
+                        <option>Limpopo</option>
+                        <option>Mpumalanga</option>
+                        <option>Northern Cape</option>
+                        <option>North West</option>
+                        <option>Western Cape</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>Region / district municipality <span class="req">*</span></label>
+                      <input type="text" name="region" required placeholder="e.g. Ehlanzeni, Nkangala">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Town, township or area <span class="req">*</span></label>
+                    <input type="text" name="town" required placeholder="e.g. Kabokweni, Bushbuckridge">
+                  </div>
+                  <div class="field">
+                    <label>Landmark or directions to find them</label>
+                    <input type="text" name="landmark" placeholder="Nearest school, church, taxi rank, or clear description of the home">
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Who they are</legend>
+                  <div class="field">
+                    <label>Their name <span class="req">*</span></label>
+                    <input type="text" name="nominee_name" required>
+                  </div>
+                  <div class="field">
+                    <label>What kind of need are they facing? <span class="req">*</span></label>
+                    <div class="check-grid">
+                      <label class="check-item"><input type="checkbox" name="need" value="Unemployment"> No stable income or job</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Food"> Not enough food</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Housing"> Unstable or unsafe housing</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Health"> Illness with no support</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Elderly"> Elderly, living alone</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Disability"> Living with a disability</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Education"> Child out of school</label>
+                      <label class="check-item"><input type="checkbox" name="need" value="Other"> Other</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Tell us their story <span class="req">*</span></label>
+                    <textarea name="story" required placeholder="What has happened to them? What are they facing day to day? Share what you know."></textarea>
+                  </div>
+                  <div class="field">
+                    <label>How urgent is their situation? <span class="req">*</span></label>
+                    <div class="urgency-scale">
+                      <label><input type="radio" name="urgency" value="Watching" required> Worth watching</label>
+                      <label><input type="radio" name="urgency" value="Needs support soon"> Needs support soon</label>
+                      <label><input type="radio" name="urgency" value="Urgent"> Urgent — cannot wait</label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="consent">
+                  <input type="checkbox" name="consent" required>
+                  <span>I confirm this person (or their guardian) is aware I'm sharing their story, and I understand our team may contact me or visit the location I've described.</span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="submit">Send this story</button>
+                </div>
+                <p class="footer-note">Your submission goes directly to our team. We follow up with every nomination — not every visit happens immediately, but every story is read.</p>
+                <div class="success" id="storySuccess">Thank you. Your story has been captured in this demo popup and is ready to connect to the final site workflow.</div>
+              </form>
+            </div>
+
+            <div class="tab-panel" id="panel-support">
+              <p class="panel-intro">Use this form if you want to offer help directly — as an individual, business, professional, donor, or volunteer.</p>
+              <form id="supportForm">
+                <fieldset>
+                  <legend>About you</legend>
+                  <div class="row">
+                    <div class="field">
+                      <label>Your full name <span class="req">*</span></label>
+                      <input type="text" name="supporter_name" required>
+                    </div>
+                    <div class="field">
+                      <label>Organisation / business</label>
+                      <input type="text" name="supporter_org" placeholder="If applicable">
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label>Phone number <span class="req">*</span></label>
+                      <input type="tel" name="supporter_phone" required>
+                    </div>
+                    <div class="field">
+                      <label>Email <span class="req">*</span></label>
+                      <input type="email" name="supporter_email" required>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Province / area you can support</label>
+                    <input type="text" name="support_area" placeholder="e.g. Gauteng, nationwide, Bushbuckridge">
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>How you can help</legend>
+                  <div class="field">
+                    <label>Type of support <span class="req">*</span></label>
+                    <div class="check-grid">
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Food parcels"> Food parcels</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Cash donation"> Cash donation</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="School support"> School support</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Medical assistance"> Medical assistance</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Transport"> Transport</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Skills / services"> Skills / services</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Volunteer time"> Volunteer time</label>
+                      <label class="check-item"><input type="checkbox" name="support_type" value="Other"> Other</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Tell us what you can offer <span class="req">*</span></label>
+                    <textarea name="support_offer" required placeholder="Describe the support you can provide, how much, how often, and any limits."></textarea>
+                  </div>
+                  <div class="field">
+                    <label>Preferred way for our team to contact you</label>
+                    <select name="support_contact_pref">
+                      <option value="">Choose one</option>
+                      <option>Phone call</option>
+                      <option>WhatsApp</option>
+                      <option>Email</option>
+                    </select>
+                  </div>
+                </fieldset>
+
+                <div class="consent">
+                  <input type="checkbox" name="support_consent" required>
+                  <span>I understand this submission is an offer of support and that the team may contact me to clarify availability, scope and next steps.</span>
+                </div>
+
+                <div class="form-actions"><button type="submit" class="submit">Submit support offer</button></div>
+                <p class="footer-note">This route helps the platform coordinate practical support responsibly and match offers to verified needs.</p>
+                <div class="success" id="supportSuccess">Thank you. Your support offer has been captured in this demo popup and is ready for final integration.</div>
+              </form>
+            </div>
+
+            <div class="tab-panel" id="panel-partner">
+              <p class="panel-intro">Use this form for structured partnership enquiries from organisations, NGOs, churches, schools, funders, media partners, and community groups.</p>
+              <form id="partnerForm">
+                <fieldset>
+                  <legend>Organisation details</legend>
+                  <div class="row">
+                    <div class="field">
+                      <label>Organisation name <span class="req">*</span></label>
+                      <input type="text" name="partner_org_name" required>
+                    </div>
+                    <div class="field">
+                      <label>Type of organisation</label>
+                      <select name="partner_org_type">
+                        <option value="">Choose one</option>
+                        <option>Corporate / business</option>
+                        <option>NGO / NPO</option>
+                        <option>Faith-based organisation</option>
+                        <option>School / education institution</option>
+                        <option>Community structure</option>
+                        <option>Media</option>
+                        <option>Government / public sector</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label>Contact person <span class="req">*</span></label>
+                      <input type="text" name="partner_contact_name" required>
+                    </div>
+                    <div class="field">
+                      <label>Position / role</label>
+                      <input type="text" name="partner_role">
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label>Email <span class="req">*</span></label>
+                      <input type="email" name="partner_email" required>
+                    </div>
+                    <div class="field">
+                      <label>Phone number <span class="req">*</span></label>
+                      <input type="tel" name="partner_phone" required>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Partnership interest</legend>
+                  <div class="field">
+                    <label>What kind of partnership are you exploring? <span class="req">*</span></label>
+                    <div class="check-grid">
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Funding"> Funding support</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Community programme"> Community programme delivery</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="In-kind support"> In-kind support</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Volunteer mobilisation"> Volunteer mobilisation</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Storytelling / media"> Storytelling / media</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Referral network"> Referral network</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Event or campaign"> Event or campaign</label>
+                      <label class="check-item"><input type="checkbox" name="partner_type" value="Other"> Other</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Tell us more <span class="req">*</span></label>
+                    <textarea name="partner_details" required placeholder="Describe your interest, what you can contribute, the communities you work with, and what you hope to build together."></textarea>
+                  </div>
+                  <div class="field">
+                    <label>Preferred next step</label>
+                    <select name="partner_next_step">
+                      <option value="">Choose one</option>
+                      <option>Intro call</option>
+                      <option>Meeting</option>
+                      <option>Email follow-up</option>
+                      <option>Proposal / concept note</option>
+                    </select>
+                  </div>
+                </fieldset>
+
+                <div class="consent">
+                  <input type="checkbox" name="partner_consent" required>
+                  <span>I confirm that I am authorised to submit this enquiry on behalf of the organisation or that I am making a valid preliminary partnership request.</span>
+                </div>
+
+                <div class="form-actions"><button type="submit" class="submit">Send partnership enquiry</button></div>
+                <p class="footer-note">This route is for structured collaborations and formal partnership conversations under the Simphiwe Mtetwa platform.</p>
+                <div class="success" id="partnerSuccess">Thank you. Your partnership enquiry has been captured in this demo popup and is ready for final integration.</div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  const sheetTag = document.getElementById('sheetTag');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sideHeading = document.getElementById('sideHeading');
+  const sideCopy = document.getElementById('sideCopy');
+
+  const tabConfig = {
+    story: {
+      tag: 'SHARE A STORY',
+      title: 'Tell us who needs support',
+      heading: 'Help us find the people who need care most.',
+      copy: 'These fields are focused on collecting thoughtful, location-based nominations so the team can review every story with care.'
+    },
+    support: {
+      tag: 'OFFER SUPPORT',
+      title: 'Tell us how you can help',
+      heading: 'Open a practical route for direct support.',
+      copy: 'This route captures offers of help from individuals, companies, professionals and volunteers so the team can coordinate responsibly.'
+    },
+    partner: {
+      tag: 'PARTNER WITH US',
+      title: 'Start a partnership conversation',
+      heading: 'Build structured response through collaboration.',
+      copy: 'This route is for organisations and institutions that want to partner with the platform in a more formal way.'
+    }
+  };
+
+  function switchTab(tab){
+    tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+    tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === `panel-${tab}`));
+    const cfg = tabConfig[tab];
+    sheetTag.textContent = cfg.tag;
+    sheetTitle.textContent = cfg.title;
+    sideHeading.textContent = cfg.heading;
+    sideCopy.textContent = cfg.copy;
+  }
+
+  function openSheet(tab='story'){
+    sheet.classList.add('open');
+    document.body.style.overflow='hidden';
+    switchTab(tab);
+  }
+  function closeSheet(){
+    sheet.classList.remove('open');
+    document.body.style.overflow='';
+  }
+  window.closeSheet = closeSheet;
+
+  document.querySelectorAll('[data-open-sheet]').forEach(btn => {
+    btn.addEventListener('click', () => openSheet(btn.dataset.openSheet));
+  });
+  tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  sheet.addEventListener('click', (e) => { if(e.target === sheet) closeSheet(); });
+
+  const storyForm = document.getElementById('storyForm');
+  const supportForm = document.getElementById('supportForm');
+  const partnerForm = document.getElementById('partnerForm');
+
+  storyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!storyForm.querySelector('input[name="need"]:checked')){
+      alert('Please select at least one kind of need.');
+      return;
+    }
+    document.getElementById('storySuccess').classList.add('show');
+  });
+
+  supportForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!supportForm.querySelector('input[name="support_type"]:checked')){
+      alert('Please select at least one type of support.');
+      return;
+    }
+    document.getElementById('supportSuccess').classList.add('show');
+  });
+
+  partnerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!partnerForm.querySelector('input[name="partner_type"]:checked')){
+      alert('Please select at least one partnership type.');
+      return;
+    }
+    document.getElementById('partnerSuccess').classList.add('show');
+  });
+</script>
+</body>
+</html>
